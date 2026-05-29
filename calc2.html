@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<!-- saved from url=(0073)http://113.198.229.131/WP2026/page/pageF/pageF2/HW/20253537_41/calc1.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        
+        <meta name="viewport" content="width =device-width, initial-scale=1.0">
+        <title>calc</title>
+        <style>
+            @media (max-width:540px){
+                div.empty{display:none;}
+                div.vertical{display:block;}
+                div.horizontal{display:none;}
+            }
+            @media(max-width:360px){
+                div.empty{display:block;}
+                div.vertical{display:none;}
+                div.horizontal{display:none;}
+            }
+            @media (min-width:541px){
+                div.empty {display:none;}
+                div.vertical{display: none;}
+                div.horizontal{display:block;}
+            }
+            #display{
+                height: 80px;
+                font-size: 30px;
+                text-align:right;
+            }
+
+            table{
+                border-collapse: collapse;
+            }
+
+            td{
+                width: 60px;
+                height: 60px;
+                text-align: center;
+            }
+            button{
+                width: 100%;
+                height: 100%;
+                font-size: 20px;
+                background: white;
+            }
+            button.d{
+                background: lightgray;
+            }
+            button.operator{
+                background: gold;
+            }
+            button:hover{
+                background: gray;
+            }
+            p a{
+                color:blue;
+                text-decoration: underline;
+                font-size: 14px;
+            }
+            p{
+                font-size: 12px;
+                color: gray;
+            }
+            #display1, #display2{
+                width: 100%;
+                height: 80px;
+                font-size: 30px;
+                text-align: right;
+                padding-right: 12px;
+                box-sizing: border-box;
+                border: 2px solid#333;
+                background: #f5f5f5; 
+                border-radius: 6px;
+                vertical-align: middle;
+            }
+
+        </style>
+    </head>
+
+    <body>
+        <div class="empty"><p>표시할수 없음.</p></div>
+
+        <div class="vertical">
+            <table border="1">
+                <tbody><tr>
+                    <td colspan="4" id="display1">0</td>
+                </tr>
+                <tr>
+                    <td><button id="btn-rand" class="d">🎲</button></td>
+                    <td><button class="d" id="btn-reverse">REV</button></td>
+                    <td><button class="d" id="btn-back">←</button></td>
+                    <td><button class="d" id="btn-comma">,</button></td>
+                </tr>
+
+                <tr>
+                    <td><button class="d" onclick="clearEntry()">CE</button></td>
+                    <td><button class="d" onclick="sqrtButton()">√x</button></td>
+                    <td><button class="d" onclick="percentButton()">%</button></td>
+                    <td><button class="operator" onclick="divideButton()">÷</button></td>
+                </tr>
+
+                <tr>
+                    <td><button onclick="numberButton(7)">7</button></td>
+                    <td><button onclick="numberButton(8)">8</button></td>
+                    <td><button onclick="numberButton(9)">9</button></td>
+                    <td><button class="operator" onclick="multiplyButton()">x</button></td>
+                </tr>
+                <tr>
+                    <td><button onclick="numberButton(4)">4</button></td>
+                    <td><button onclick="numberButton(5)">5</button></td>
+                    <td><button onclick="numberButton(6)">6</button></td>
+                    <td><button class="operator" onclick="minusButton()">-</button></td>
+                </tr>
+                <tr>
+                    <td><button onclick="numberButton(1)">1</button></td>
+                    <td><button onclick="numberButton(2)">2</button></td>
+                    <td><button onclick="numberButton(3)">3</button></td>
+                    <td><button class="operator" onclick="plusButton()">+</button></td>
+                </tr>
+                <tr>
+                    <td><button onclick="numberButton(0)">0</button></td>
+                    <td><button onclick="dotButton()">.</button></td>
+                    <td><button onclick="signButton()">+/-</button></td>
+                    <td><button class="operator" onclick="equalButton()">=</button></td>
+                </tr>
+
+                <tr>
+                    <td><button class="d" onclick="piButton()">π</button></td>
+                    <td><button class="d" onclick="squarbutton()">x²</button></td>
+                    <td><button class="d" onclick="round2()">R2</button></td>
+                    <td><button class="d" onclick="round0()">R0</button></td>
+                </tr>
+            </tbody></table>
+            <p style="text-align: left; margin-top: 10px;">
+                <a href="http://113.198.229.131/WP2026/page/pageF/pageF2/HW/20253537_41/cal1.html">Get a Widget for this Calculator</a><br>
+                20253537-강은석
+            </p>
+
+            </div>
+        
+        <div class="horizontal">
+            <table border="1">
+                <tbody><tr><td colspan="7" id="display2">0</td></tr>
+                <tr>
+                    <td><button id="btn-rand-h" class="d">🎲</button></td>
+                    <td><button class="d" id="btn-reverse-h">REV</button></td>
+                    <td><button onclick="numberButton(7)">7</button></td>
+                    <td><button onclick="numberButton(8)">8</button></td>
+                    <td><button onclick="numberButton(9)">9</button></td>
+                    <td><button class="operator" onclick="divideButton()">÷</button></td>
+                    <td><button onclick="round2()">R2</button></td>
+                </tr>
+
+                <tr>
+                    <td><button class="d" id="btn-back-h">←</button></td>
+                    <td><button class="d" id="btn-comma-h">,</button></td>
+                    <td><button onclick="numberButton(4)">4</button></td>
+                    <td><button onclick="numberButton(5)">5</button></td>
+                    <td><button onclick="numberButton(6)">6</button></td>
+                    <td><button class="operator" onclick="multiplyButton()">x</button></td>
+                    <td><button onclick="round0()">R0</button></td>
+                </tr>
+
+                <tr>
+                    <td><button onclick="piButton()">π</button></td>
+                    <td><button onclick="squarbutton()">x²</button></td>
+                    <td><button onclick="numberButton(1)">1</button></td>
+                    <td><button onclick="numberButton(2)">2</button></td>
+                    <td><button onclick="numberButton(3)">3</button></td>
+                    <td><button class="operator" onclick="minusButton()">-</button></td>
+                    <td><button onclick="clearEntry()">CE</button></td>
+                </tr>
+
+                <tr>
+                    <td><button onclick="sqrtButton()">√x</button></td>
+                    <td><button onclick="percentButton()">%</button></td>
+                    <td><button onclick="numberButton(0)">0</button></td>
+                    <td><button onclick="dotButton()">.</button></td>
+                    <td><button onclick="signButton()">+/-</button></td>
+                    <td><button class="operator" onclick="plusButton()">+</button></td>
+                    <td><button class="operator" onclick="equalButton()">=</button></td>
+                </tr>
+            </tbody></table>
+            <p style="text-align: center; margin-top: 10px;">
+                <a href="http://113.198.229.131/WP2026/page/pageF/pageF2/HW/20253537_41/cal1.html">
+                    Get a Widget for this Calculator
+                </a><br>
+                (20253537-강은석)
+            </p>
+        </div>
+        <script>
+            let curValue = 0;
+            let operator="";
+            let isNew = true;
+
+            function setDisplay(value){
+                getDisplay().innerHTML = value;
+            }
+
+            function numberButton(num){
+                let display = getDisplay()
+
+                if(display.innerHTML == "0" || isNew){
+                    display.innerHTML = num;
+                    isNew = false;
+                }
+                else{
+                    display.innerHTML += num;
+                }
+            }
+
+            function dotButton(){
+                let display = getDisplay();
+                if(isNew){
+                    display.innerHTML = "0.";
+                    isNew = false;
+                    return;
+                }
+
+
+                if(!display.innerHTML.includes(".")){
+                    display.innerHTML += ".";
+                }
+            }
+
+            function opButton(op){
+                curValue = parseFloat(getDisplay().innerHTML);
+                operator = op;
+                isNew = true;
+            }
+
+            function equalButton(){
+                if(operator == '+'){
+                    curValue += parseFloat(getDisplay().innerHTML);
+                }
+                else if(operator == '-'){
+                    curValue -= parseFloat(getDisplay().innerHTML);
+                }
+                else if(operator == '*'){
+                    curValue *= parseFloat(getDisplay().innerHTML);
+                }
+                else if(operator == '/'){
+                    curValue /= parseFloat(getDisplay().innerHTML);
+                }
+
+                getDisplay().innerHTML = curValue;
+            }
+
+            function plusButton(){
+                curValue = parseFloat(getDisplay().innerHTML);
+                getDisplay().innerHTML = 0;
+                operator = '+';
+            }
+            function minusButton(){
+                curValue = parseFloat(getDisplay().innerHTML);
+                getDisplay().innerHTML = 0;
+                operator = '-';
+            }
+            function multiplyButton(){
+                curValue = parseFloat(getDisplay().innerHTML);
+                getDisplay().innerHTML = 0;
+                operator = '*';
+            }
+            function divideButton(){
+                curValue = parseFloat(getDisplay().innerHTML);
+                getDisplay().innerHTML = 0;
+                operator = '/';
+            }
+
+            function clearEntry(){
+                setDisplay(0);
+            }
+            function sqrtButton(){
+                let val = parseFloat(getDisplay().innerHTML);
+                setDisplay(Math.sqrt(val));
+            }
+            function percentButton(){
+                let val = parseFloat(getDisplay().innerHTML);
+                setDisplay(val / 100);
+            }
+            function signButton(){
+                let val = parseFloat(getDisplay().innerHTML);
+                setDisplay(val * -1);
+            }
+
+            function piButton(){
+                setDisplay(Math.PI);
+            }
+            function squarbutton(){
+                let val = parseFloat(getDisplay().innerHTML);
+                setDisplay(val * val);
+            }
+            function round2(){
+                let val = parseFloat(getDisplay().innerHTML);
+                setDisplay(val.toFixed(2));
+            }
+            function round0(){
+                let val = parseFloat(getDisplay().innerHTML);
+                setDisplay(Math.round(val));
+            }
+            function getDisplay(){
+                if(window.getComputedStyle(document.querySelector('.vertical')).display !== "none"){
+                    return document.getElementById("display1");
+                }
+                else{
+                    return document.getElementById("display2");
+                }
+            }
+            document.getElementById("btn-rand").addEventListener("click", function(){
+                setDisplay(Math.floor(Math.random() * 100));
+            });
+            document.getElementById("btn-reverse").addEventListener("click", function(){
+                let val = getDisplay().innerHTML;
+                setDisplay(val.split("").reverse().join(""));
+            });
+            document.getElementById("btn-back").addEventListener("click", function(){
+                let val = getDisplay().innerHTML;
+                setDisplay(val.slice(0,-1) || "0");
+            });
+            document.getElementById("btn-comma").addEventListener("click", function(){
+                let val = parseFloat(getDisplay().innerHTML);
+                setDisplay(val.toLocaleString());
+            });
+
+
+            
+
+             document.getElementById("btn-rand-h").addEventListener("click", function(){
+                setDisplay(Math.floor(Math.random() * 100));
+            });
+            document.getElementById("btn-reverse-h").addEventListener("click", function(){
+                let val = getDisplay().innerHTML;
+                setDisplay(val.split("").reverse().join(""));
+            });
+            document.getElementById("btn-back-h").addEventListener("click", function(){
+                let val = getDisplay().innerHTML;
+                setDisplay(val.slice(0,-1) || "0");
+            });
+            document.getElementById("btn-comma-h").addEventListener("click", function(){
+                let val = parseFloat(getDisplay().innerHTML);
+                setDisplay(val.toLocaleString());
+            });
+        </script>
+    
+</body></html>
